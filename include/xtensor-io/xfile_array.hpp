@@ -8,7 +8,6 @@
 #include <xtl/xtype_traits.hpp>
 
 #include <xtensor/containers/xarray.hpp>
-#include <xtensor/core/xnoalias.hpp>
 
 namespace xt
 {
