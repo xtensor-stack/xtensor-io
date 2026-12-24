@@ -42,7 +42,7 @@ message(STATUS "Building xtensor-io v${${PROJECT_NAME}_VERSION}")
 # Dependencies
 # ============
 
-set (xtensor_REQUIRED_VERSION 0.25.0)
+set (xtensor_REQUIRED_VERSION 0.28.0)
 if(TARGET xtensor)
     set(xtensor_VERSION ${XTENSOR_VERSION_MAJOR}.${XTENSOR_VERSION_MINOR}.${XTENSOR_VERSION_PATCH})
     if( NOT ${xtensor_VERSION} VERSION_GREATER_EQUAL ${xtensor_REQUIRED_VERSION})
@@ -121,7 +121,7 @@ endforeach()
 set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH}" "${CMAKE_SOURCE_DIR}/modules")
 
 add_library(xtensor-io INTERFACE)
-target_compile_features(xtensor-io INTERFACE cxx_std_17)
+target_compile_features(xtensor-io INTERFACE cxx_std_20)
 
 include_directories(${GTEST_INCLUDE_DIRS})
 

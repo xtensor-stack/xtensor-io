@@ -21,10 +21,7 @@ xtensor-io offers bindings to popular open source libraries for reading and writ
 Enabling xtensor-io in your C++ libraries
 -----------------------------------------
 
-``xtensor`` and ``xtensor-io`` require a modern C++ compiler supporting C++14. The following C++ compilers are supported:
-
-- On Windows platforms, Visual C++ 2015 Update 2, or more recent
-- On Unix platforms, gcc 4.9 or a recent version of Clang
+``xtensor`` and ``xtensor-io`` require a modern C++ compiler supporting C++20.
 
 Licensing
 ---------

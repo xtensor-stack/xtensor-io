@@ -14,8 +14,8 @@ Example : Reading images, audio and NPZ files
 .. code:: cpp
 
     #include <iostream>
-    #include <xtensor/xbuilder.hpp>
-    #include <xtensor/xmath.hpp>
+    #include <xtensor/generators/xbuilder.hpp>
+    #include <xtensor/core/xmath.hpp>
     #include <xtensor-io/xnpz.hpp>
     #include <xtensor-io/ximage.hpp>
     #include <xtensor-io/xaudio.hpp>
@@ -37,7 +37,7 @@ Example : Reading images, audio and NPZ files
         // open a wav file
         auto audio = xt::load_audio("files/xtensor.wav");
         std::cout << "Sampling Frequency: " << std::get<0>(audio) << std::endl;
-        auto& arr = std::get<1>(audio);  // audio contents (like scipy.io.wavfile results)
+        auto& audio_arr = std::get<1>(audio);  // audio contents (like scipy.io.wavfile results)
 
         // save a sine wave sound
         int freq = 2000;
@@ -45,7 +45,7 @@ Example : Reading images, audio and NPZ files
         double duration = 1.0;
 
         auto t = xt::arange(0.0, duration, 1.0 / sampling_freq);
-        auto y = xt::sin(2.0 * numeric_constants<double>::PI * freq * t);
+        auto y = xt::sin(2.0 * xt::numeric_constants<double>::PI * freq * t);
 
         xt::dump_audio("files/sine.wav", y, sampling_freq);
 
@@ -57,7 +57,7 @@ Example : Reading and writing HDF5 files
 
 .. code-block:: cpp
 
-    #include <xtensor/xio.hpp>
+    #include <xtensor/io/xio.hpp>
     #include <xtensor-io/xhighfive.hpp>
 
     int main()
@@ -78,11 +78,14 @@ Example : Reading and writing a file with GDAL
 
 .. code-block:: cpp
 
-    #include <xtensor/xio.hpp>
+    #include <xtensor/io/xio.hpp>
     #include <xtensor-io/xgdal.hpp>
 
     int main()
     {
+        // Register the GDAL drivers, required before opening any dataset.
+        GDALAllRegister();
+
         // Load every band within an example image.
         // The returned order is band sequential (or [band, row, column]).
         xt::xtensor<int, 3> image = xt::load_gdal<int>("/path/to/data.ext");

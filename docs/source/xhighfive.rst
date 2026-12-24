@@ -24,7 +24,7 @@ For example:
 
 .. code-block:: cpp
 
-    #include <xtensor/xio.hpp>
+    #include <xtensor/io/xio.hpp>
     #include <xtensor-io/xhighfive.hpp>
 
     int main()
@@ -65,7 +65,7 @@ For example:
 
 .. code-block:: cpp
 
-    #include <xtensor/xio.hpp>
+    #include <xtensor/io/xio.hpp>
     #include <xtensor-io/xhighfive.hpp>
 
     int main()
@@ -97,16 +97,16 @@ Compiling can then proceed through
 
 .. code-block:: bash
 
-    g++ -std=c++14 -lhdf5 main.cpp
+    g++ -std=c++20 -lhdf5 main.cpp
 
     # manually set paths
-    g++ -I... -L... -std=c++14 -lhdf5 main.cpp
+    g++ -I... -L... -std=c++20 -lhdf5 main.cpp
 
 Alternatively, HDF5 provides a wrapper command that sets the paths to the HDF5 library (not to HighFive):
 
 .. code-block:: bash
 
-    h5c++ -std=c++14 main.cpp
+    h5c++ -std=c++20 main.cpp
 
 Using CMake
 ^^^^^^^^^^^
@@ -124,7 +124,7 @@ The following basic structure of ``CMakeLists.txt`` can be used:
   set(PROJECT_LIBS "")
 
   # enforce the C++ standard
-  set(CMAKE_CXX_STANDARD 14)
+  set(CMAKE_CXX_STANDARD 20)
   set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
   # set optimization level
