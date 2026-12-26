@@ -12,8 +12,9 @@
 #include <exception>
 
 #include "gtest/gtest.h"
-#include "xtensor/generators/xrandom.hpp"
 #include "xtensor-io/xhighfive.hpp"
+#include "xtensor/generators/xrandom.hpp"
+#include "xtensor/views/xview.hpp"
 
 namespace xt
 {
@@ -70,6 +71,17 @@ namespace xt
 
         EXPECT_TRUE(xt::allclose(A, A_r));
         EXPECT_TRUE(xt::all(xt::equal(B, B_r)));
+    }
+
+    TEST(xhighfive, dump_view)
+    {
+        const xt::xtensor<int, 2> data = {{0, 1, 2, 3}, {4, 5, 6, 7}, {8, 9, 10, 11}};
+        const auto view = xt::view(data, xt::all(), xt::range(1, 3));
+        xt::dump_hdf5("test.h5", "/view", view, xt::file_mode::overwrite);
+
+        const auto result = xt::load_hdf5<xt::xtensor<int, 2>>("test.h5", "/view");
+        const xt::xtensor<int, 2> expected = {{1, 2}, {5, 6}, {9, 10}};
+        EXPECT_EQ(result, expected);
     }
 
     TEST(xhighfive, extend1d)
